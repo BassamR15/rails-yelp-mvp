@@ -1,0 +1,20 @@
+<div class="container">
+  <h1><%=  @restaurant.name %></h1>
+
+  <p>Speciality : <%= @restaurant.category %></p>
+    <ul>
+      <% @restaurant.reviews.each do |review| %>
+        <p><%= review.content %> </p>
+      <% end %>
+    </ul>
+
+
+  <div class="d-flex align-content-around">
+    <div><p>Address: <%= @restaurant.address %></p></div>
+
+    <div><p>Telephone: <%= @restaurant.phone_number %></p></div>
+
+    <%= link_to "Add a review" , new_restaurant_review_path(@restaurant) %>
+  </div>
+
+</div>

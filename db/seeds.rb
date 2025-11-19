@@ -7,3 +7,14 @@
 #   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
+ LIST = ["chinese", "italian", "japanese", "french", "belgian"]
+
+10.times do
+  restaurant = Restaurant.new({
+    name: Faker::Restaurant.name,
+    address: Faker::Address.street_address,
+    category: LIST.sample,
+    phone_number: Faker::Number.number
+  })
+  restaurant.save!
+end
